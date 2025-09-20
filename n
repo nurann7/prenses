@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>❤️ Biricik Sevgilime ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.85);
+      border-radius: 30px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      padding: 40px 20px 30px 20px;
+      margin-top: 40px;
+    }
+    h1 {
+      color: #d72660;
+      font-size: 2.7em;
+      margin-bottom: 0.4em;
+      animation: fadeIn 2s;
+    }
+    h2 {
+      color: #ff477e;
+      font-size: 1.3em;
+      margin-bottom: 1em;
+      font-weight: normal;
+      animation: fadeIn 3s;
+    }
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px 0;
+      gap: 18px;
+    }
+    .gallery img {
+      width: 140px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      transition: transform .3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.07);
+    }
+    .story {
+      background: #fff0f6;
+      border-radius: 18px;
+      padding: 22px;
+      margin: 30px 0 20px 0;
+      color: #c9184a;
+      font-size: 1.13em;
+      line-height: 1.6;
+      box-shadow: 0 1px 8px rgba(255,100,175,0.09);
+      animation: fadeIn 4s;
+    }
+    .note {
+      margin-top: 30px;
+      font-size: 1.15em;
+      color: #7c2f43;
+      font-style: italic;
+      animation: fadeIn 6s;
+    }
+    .hearts {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      color: #ff477e;
+      font-size: 24px;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.85;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(2); opacity: 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (max-width: 600px) {
+      .gallery { flex-direction: column; align-items: center; }
+      .gallery img { width: 90vw; height: 170px; }
+      .container { margin-top: 10px; padding: 18px 5px 10px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+  <div class="container">
+    <h1>🌹 Sevgilim, Seni Çok Seviyorum! 🌹</h1>
+    <h2>Hayatımın en güzel anı, seninle geçen her günüm 💖</h2>
+    <div class="gallery">
+      <img src="child.jpg" alt="Birlikte çocukluk fotoğrafımız">
+      <img src="trip.jpg" alt="Birlikte gezimizden bir anı">
+      <img src="now.jpg" alt="Güncel fotoğrafımız">
+    </div>
+    <div class="story">
+      <b>Bizim Hikayemiz:</b><br>
+      Bir gün yollarımız kesişti... O günden beri hayatım bambaşka bir renge büründü. Seninle güldüm, seninle büyüdüm, her anı seninle yaşadım. Varlığın bana güç, huzur ve mutluluk veriyor. Ne olursa olsun, <u>her zaman yanında olacağım</u>. Seni seviyorum! 💘
+    </div>
+    <div class="note">
+      <span>“Benim en güzel rastlantımsın.”</span>
+    </div>
+  </div>
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 16) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3.5) + "s";
+      document.querySelector(".hearts").appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 320);
+  </script>
+</body>
+</html>
